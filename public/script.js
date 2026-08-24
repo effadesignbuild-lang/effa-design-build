@@ -1,12 +1,12 @@
-const greetingEl = document.getElementById("greeting");
-const reloadBtn = document.getElementById("reload-btn");
+const navToggle = document.getElementById("nav-toggle");
+const mainNav = document.querySelector(".main-nav");
 
-async function loadGreeting() {
-  const response = await fetch("/api/greeting");
-  const data = await response.json();
-  greetingEl.textContent = data.message;
-}
+navToggle.addEventListener("click", () => {
+  mainNav.classList.toggle("open");
+});
 
-reloadBtn.addEventListener("click", loadGreeting);
-
-loadGreeting();
+document.querySelectorAll('.main-nav a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+  });
+});

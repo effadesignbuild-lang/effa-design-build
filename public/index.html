@@ -2,15 +2,182 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Effa Design Build</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">Effa Design Build</a>
+      <nav class="main-nav">
+        <a href="#approach">Approach</a>
+        <a href="#projects">Projects</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+    </div>
+  </header>
+
   <main>
-    <h1>Effa Design Build</h1>
-    <p id="greeting">Loading message from the server...</p>
-    <button id="reload-btn">Get greeting again</button>
+
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>Architecture Shaped by Place</h1>
+        <p class="hero-sub">
+          Every project is the intersection of place and people. The result is a
+          house that is specific to both the land and the people occupying it.
+        </p>
+        <a href="#contact" class="btn btn-primary">Start a Project</a>
+      </div>
+    </section>
+
+    <section class="mission container">
+      <p class="mission-text">
+        We don't build from a catalog of standard plans. Every site carries its own
+        light, slope, wind, and view &mdash; and every family carries its own way of
+        living. Our work begins by listening to both, so the home that results
+        couldn't belong anywhere else, or to anyone else.
+      </p>
+    </section>
+
+    <section id="approach" class="approach">
+      <div class="container">
+        <h2 class="section-title">What We Do</h2>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon" aria-hidden="true"></div>
+            <h3>Custom Homes</h3>
+            <p>
+              New homes designed around how a specific piece of land moves &mdash; its
+              light, its grade, its views &mdash; and how a specific family intends to
+              live in it.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon" aria-hidden="true"></div>
+            <h3>Renovation &amp; Additions</h3>
+            <p>
+              Thoughtful changes to existing homes that respect what's already
+              working with the site while reshaping the house around present-day
+              life.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon" aria-hidden="true"></div>
+            <h3>Site &amp; Landscape Integration</h3>
+            <p>
+              Architecture that treats the land as a design partner, not a backdrop
+              &mdash; siting, orientation, and materials chosen in response to place.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects">
+      <div class="container">
+        <h2 class="section-title">Recent Projects</h2>
+        <div class="project-grid">
+          <div class="project-card">
+            <div class="project-placeholder" aria-hidden="true"></div>
+            <h4>Project Name</h4>
+            <p>Short project description placeholder.</p>
+          </div>
+          <div class="project-card">
+            <div class="project-placeholder" aria-hidden="true"></div>
+            <h4>Project Name</h4>
+            <p>Short project description placeholder.</p>
+          </div>
+          <div class="project-card">
+            <div class="project-placeholder" aria-hidden="true"></div>
+            <h4>Project Name</h4>
+            <p>Short project description placeholder.</p>
+          </div>
+          <div class="project-card">
+            <div class="project-placeholder" aria-hidden="true"></div>
+            <h4>Project Name</h4>
+            <p>Short project description placeholder.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="process">
+      <div class="container process-inner">
+        <h2 class="section-title">Our Process</h2>
+        <p class="process-text">
+          We work as both designer and builder on every project, which keeps the
+          people shaping the idea connected to the people building it. That
+          continuity is what lets a house stay true to the land it sits on and the
+          people it's built for, from the first sketch through the final walkthrough.
+        </p>
+        <div class="process-steps">
+          <div class="step">
+            <span class="step-number">01</span>
+            <h4>Listen</h4>
+            <p>Understand the site and the people who will live there.</p>
+          </div>
+          <div class="step">
+            <span class="step-number">02</span>
+            <h4>Design</h4>
+            <p>Shape a response specific to both, not a standard plan.</p>
+          </div>
+          <div class="step">
+            <span class="step-number">03</span>
+            <h4>Build</h4>
+            <p>Carry that intention through construction, in-house.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="testimonials">
+      <div class="container">
+        <h2 class="section-title">What Clients Say</h2>
+        <div class="testimonial-grid">
+          <blockquote class="testimonial">
+            <p>"Placeholder testimonial text goes here."</p>
+            <cite>&mdash; Client Name</cite>
+          </blockquote>
+          <blockquote class="testimonial">
+            <p>"Placeholder testimonial text goes here."</p>
+            <cite>&mdash; Client Name</cite>
+          </blockquote>
+          <blockquote class="testimonial">
+            <p>"Placeholder testimonial text goes here."</p>
+            <cite>&mdash; Client Name</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <h3>Effa Design Build</h3>
+        <p>Architecture shaped by place.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><a href="mailto:effadesignbuild@gmail.com">effadesignbuild@gmail.com</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <p><a href="#approach">Approach</a></p>
+        <p><a href="#projects">Projects</a></p>
+        <p><a href="#process">Process</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Effa Design Build. All rights reserved.</p>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>
