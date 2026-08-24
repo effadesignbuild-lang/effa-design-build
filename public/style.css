@@ -1,0 +1,31 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #f4f4f4;
+  color: #222;
+  display: flex;
+  justify-content: center;
+  padding-top: 4rem;
+}
+
+main {
+  background: white;
+  padding: 2rem 3rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  background: #2b6cb0;
+  color: white;
+}
+
+button:hover {
+  background: #245a94;
+}
