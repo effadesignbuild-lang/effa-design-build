@@ -25,7 +25,7 @@
     background-color: var(--bg);
     background-image: radial-gradient(var(--dot) 1.4px, transparent 1.4px);
     background-size: var(--grid) var(--grid);
-    background-position: calc((100% - 608px) / 2) 0;
+    background-position: calc((100% - 1216px) / 2) 0;
     color: var(--text);
     display: flex;
     align-items: flex-start;
@@ -35,40 +35,36 @@
     padding: 0;
   }
   .card {
-    max-width: 608px;
+    max-width: 1216px;
     width: 100%;
-    margin-top: 64px; /* 2 grid units */
+    margin-top: 64px;
   }
   h1 {
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 3rem;
     font-weight: 700;
     letter-spacing: 0.03em;
-    line-height: 64px; /* 2 grid units */
+    line-height: 64px;
     margin: 0;
     color: var(--text);
   }
   .subtitle {
     font-size: 0.95rem;
     letter-spacing: 0.05em;
-    line-height: 32px; /* 1 grid unit */
+    line-height: 32px;
     color: var(--muted);
-    margin: 16px 0 0; /* shifted down 16px, independent of the grid/h1/frame */
+    margin: 16px 0 0;
   }
   .tagline {
     font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
     font-weight: 500;
     font-size: 1.05rem;
-    line-height: 32px; /* 1 grid unit */
+    line-height: 32px;
     color: var(--text);
-    margin: 0 0 16px; /* reduced from 32px by the same 16px so the frame doesn't move */
+    margin: 0 0 16px;
   }
 
-  /* Portfolio viewer */
-  /* --page-ratio = page width / page height, exactly 19/11. Sized as 19 x 11 grid units
-     (608px x 352px at the card's full 608px width) so the frame's own edges land on the
-     dot grid too. Will be fine-tuned from the real PDF's exact dimensions once it's exported. */
   :root { --page-ratio: calc(19 / 11); }
   .portfolio {
     margin: 0;
@@ -130,7 +126,6 @@
     text-transform: uppercase;
   }
 
-  /* Click-to-flip zones: left/right halves of the frame, no visible buttons at rest */
   .click-zone {
     position: absolute;
     top: 0;
@@ -161,11 +156,62 @@
     align-items: center;
     gap: 8px;
   }
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 720px;
+  }
+  .fs-btn {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(28,28,26,0.35);
+    background: transparent;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .fs-btn:hover { background: var(--accent); color: var(--panel); border-color: var(--accent); }
+  .fs-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .fs-btn .icon-compress { display: none; }
+  .fs-btn.is-fullscreen .icon-expand { display: none; }
+  .fs-btn.is-fullscreen .icon-compress { display: inline-flex; }
+
+  .portfolio:fullscreen,
+  .portfolio:-webkit-full-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    background: var(--bg);
+    padding: 24px;
+  }
+  .portfolio:fullscreen .viewer,
+  .portfolio:-webkit-full-screen .viewer {
+    width: auto;
+    height: min(82vh, calc(96vw * 11 / 19));
+    max-width: 96vw;
+  }
+  .portfolio:fullscreen .controls,
+  .portfolio:-webkit-full-screen .controls {
+    width: 100%;
+    max-width: 720px;
+  }
+
   input[type="range"].slider {
     -webkit-appearance: none;
     appearance: none;
+    flex: 1;
     width: 100%;
-    max-width: 340px;
     height: 4px;
     border-radius: 2px;
     background: linear-gradient(to right, var(--accent) 0%, var(--accent) 0%, #e3ded0 0%, #e3ded0 100%);
@@ -246,7 +292,23 @@
         </div>
       </div>
       <div class="controls">
-        <input type="range" class="slider" id="slider" min="0" max="11" step="1" value="0" aria-label="Scrub through portfolio pages">
+        <div class="slider-row">
+          <input type="range" class="slider" id="slider" min="0" max="11" step="1" value="0" aria-label="Scrub through portfolio pages">
+          <button class="fs-btn" id="fsBtn" type="button" aria-label="View fullscreen" title="Fullscreen">
+            <svg class="icon-expand" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="8 3 3 3 3 8"></polyline>
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <polyline points="3 16 3 21 8 21"></polyline>
+              <polyline points="21 16 21 21 16 21"></polyline>
+            </svg>
+            <svg class="icon-compress" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 3 9 9 3 9"></polyline>
+              <polyline points="15 3 15 9 21 9"></polyline>
+              <polyline points="9 21 9 15 3 15"></polyline>
+              <polyline points="15 21 15 15 21 15"></polyline>
+            </svg>
+          </button>
+        </div>
         <div class="counter" id="counter">1 / 12</div>
       </div>
     </div>
@@ -266,6 +328,8 @@
   var counter = document.getElementById('counter');
   var viewer = document.getElementById('viewer');
   var slider = document.getElementById('slider');
+  var fsBtn = document.getElementById('fsBtn');
+  var portfolio = document.querySelector('.portfolio');
 
   function updateSliderFill() {
     var pct = total > 1 ? (index / (total - 1)) * 100 : 0;
@@ -296,7 +360,6 @@
   });
   viewer.tabIndex = 0;
 
-  // Touch swipe support (swipes on the frame itself; click-zones handle taps)
   var touchStartX = null;
   viewer.addEventListener('touchstart', function (e) {
     touchStartX = e.changedTouches[0].clientX;
@@ -310,7 +373,6 @@
     touchStartX = null;
   }, { passive: true });
 
-  // Slider scrubbing
   function startDrag() { track.classList.add('dragging'); }
   function endDrag() { track.classList.remove('dragging'); }
   slider.addEventListener('mousedown', startDrag);
@@ -321,6 +383,28 @@
     index = parseInt(this.value, 10);
     render(true);
   });
+
+  function enterFullscreen() {
+    var req = portfolio.requestFullscreen || portfolio.webkitRequestFullscreen;
+    if (req) req.call(portfolio);
+  }
+  function exitFullscreen() {
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (exit) exit.call(document);
+  }
+  fsBtn.addEventListener('click', function () {
+    var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (!fsEl) { enterFullscreen(); } else { exitFullscreen(); }
+  });
+  function onFullscreenChange() {
+    var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    var active = !!fsEl;
+    fsBtn.classList.toggle('is-fullscreen', active);
+    fsBtn.setAttribute('aria-label', active ? 'Exit fullscreen' : 'View fullscreen');
+    fsBtn.setAttribute('title', active ? 'Exit fullscreen' : 'Fullscreen');
+  }
+  document.addEventListener('fullscreenchange', onFullscreenChange);
+  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 
   render();
 })();
