@@ -4,64 +4,205 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Effa Design Build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-start: #1c1f26;
-    --bg-end: #2b2f38;
-    --accent: #c9a24b;
-    --text: #f5f3ef;
-    --muted: #b7b9bf;
+    --bg: #faf7f1;
+    --dot: #d9d4c8;
+    --accent: #1c1c1a;
+    --text: #1c1c1a;
+    --muted: #6b675f;
+    --panel: #ffffff;
+    --rule: #d9d4c8;
+    --grid: 32px; /* dot spacing: also the "1 unit" used to size the frame and text rhythm below */
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; height: 100%; }
   body {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--dot) 1.4px, transparent 1.4px);
+    background-size: var(--grid) var(--grid);
+    background-position: calc((100% - 608px) / 2) 0;
     color: var(--text);
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     min-height: 100vh;
     text-align: center;
-    padding: 24px;
+    padding: 0;
   }
-  .card { max-width: 560px; }
-  .mark {
-    display: inline-block;
-    width: 56px;
-    height: 56px;
-    margin-bottom: 28px;
-    border: 2px solid var(--accent);
-    border-radius: 4px;
-    position: relative;
-  }
-  .mark::before {
-    content: "";
-    position: absolute;
-    top: 14px; left: 14px; right: 14px; bottom: 14px;
-    border: 2px solid var(--accent);
-    transform: rotate(45deg);
+  .card {
+    max-width: 608px;
+    width: 100%;
+    margin-top: 64px; /* 2 grid units */
   }
   h1 {
-    font-size: 1.9rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    margin: 0 0 10px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 64px; /* 2 grid units */
+    margin: 0;
     color: var(--text);
   }
-  .status {
-    font-size: 1rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 24px;
-  }
-  p.note {
+  .subtitle {
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    line-height: 32px; /* 1 grid unit */
     color: var(--muted);
-    font-size: 0.98rem;
-    line-height: 1.6;
-    margin: 0 0 28px;
+    margin: 16px 0 0; /* shifted down 16px, independent of the grid/h1/frame */
   }
+  .tagline {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.05rem;
+    line-height: 32px; /* 1 grid unit */
+    color: var(--text);
+    margin: 0 0 16px; /* reduced from 32px by the same 16px so the frame doesn't move */
+  }
+
+  /* Portfolio viewer */
+  /* --page-ratio = page width / page height, exactly 19/11. Sized as 19 x 11 grid units
+     (608px x 352px at the card's full 608px width) so the frame's own edges land on the
+     dot grid too. Will be fine-tuned from the real PDF's exact dimensions once it's exported. */
+  :root { --page-ratio: calc(19 / 11); }
+  .portfolio {
+    margin: 0;
+  }
+  .viewer {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid #e4dfd3;
+    border-radius: 2px;
+    overflow: hidden;
+    aspect-ratio: var(--page-ratio);
+    width: 100%;
+    margin: 0 auto;
+    box-shadow: 0 14px 34px rgba(28,28,26,0.14);
+  }
+  .pages {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    transition: transform 0.35s ease;
+  }
+  .pages.dragging { transition: none; }
+  .page {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .page img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .page .placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--muted);
+  }
+  .page .placeholder .num {
+    font-size: 2.6rem;
+    font-weight: 300;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .page .placeholder .label {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Click-to-flip zones: left/right halves of the frame, no visible buttons at rest */
+  .click-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  .click-zone.left { left: 0; justify-content: flex-start; padding-left: 14px; }
+  .click-zone.right { left: 50%; justify-content: flex-end; padding-right: 14px; }
+  .click-zone .chevron {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    font-size: 1.5rem;
+    color: var(--accent);
+    text-shadow: 0 0 8px rgba(255,255,255,0.9), 0 0 2px rgba(255,255,255,0.9);
+    pointer-events: none;
+  }
+  .click-zone:hover .chevron { opacity: 0.85; }
+  .click-zone.disabled { cursor: default; pointer-events: none; }
+
+  .controls {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  input[type="range"].slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    max-width: 340px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--accent) 0%, var(--accent) 0%, #e3ded0 0%, #e3ded0 100%);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"].slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 1px rgba(28,28,26,0.5);
+    cursor: pointer;
+  }
+  input[type="range"].slider::-moz-range-thumb {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 1px rgba(28,28,26,0.5);
+    cursor: pointer;
+  }
+  input[type="range"].slider::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: transparent;
+  }
+  .counter {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
   a.contact {
     color: var(--text);
     text-decoration: none;
@@ -69,23 +210,120 @@
     padding-bottom: 2px;
     font-size: 0.98rem;
   }
-  a.contact:hover { color: var(--accent); }
+  a.contact:hover { opacity: 0.65; }
   footer {
     margin-top: 40px;
     font-size: 0.78rem;
-    color: #6f7178;
+    color: var(--muted);
     letter-spacing: 0.06em;
   }
 </style>
 </head>
 <body>
   <div class="card">
-    <div class="mark"></div>
-    <h1>Effa Design Build</h1>
-    <p class="status">Website Under Construction</p>
-    <p class="note">We're building something new. In the meantime, feel free to reach out directly.</p>
+    <h1>ZACH EFFA</h1>
+    <div class="subtitle">ARCHITECTURAL DESIGNER &nbsp;&middot;&nbsp; LICENSED BUILDER</div>
+    <div class="tagline">Designed with intention. Built by hand.</div>
+
+    <div class="portfolio">
+      <div class="viewer" id="viewer">
+        <div class="click-zone left" id="zoneLeft" aria-label="Previous page"><span class="chevron">&#10094;</span></div>
+        <div class="click-zone right" id="zoneRight" aria-label="Next page"><span class="chevron">&#10095;</span></div>
+        <div class="pages" id="pagesTrack">
+          <!-- 12 placeholder pages; replace each .placeholder with <img src="portfolio/page-01.jpg" alt="Portfolio page 1"> once final pages are exported -->
+          <div class="page"><div class="placeholder"><div class="num">01</div><div class="label">Portfolio Page</div></div></div>
+          <div class="page"><div class="placeholder"><div class="num">02</div><div class="label">Portfolio Page</div></div></div>
+          <div class="page"><div class="placeholder"><div class="num">03</div><div class="label">Portfolio Page</div></div></div>
+          <div class="page"><div class="placeholder"><div class="num">04</div><div class="label">Portfolio Page</div></div></div>
+          <div class="page"><div class="placeholder"><div class="num">05</div><div class="label">Portfolio Page</div></div></div>
+          <div class="page"><div class="placeholder"><div class="num">06</div><div class="label">Portfolio Page</div></div></div>
+          <div class="page"><div class="placeholder"><div class="num">07</div><div class="label">Portfolio Page</div></div></div>
+          <div class="page"><div class="placeholder"><div class="num">08</div><div class="label">Portfolio Page</div></div></div>
+          <div class="page"><div class="placeholder"><div class="num">09</div><div class="label">Portfolio Page</div></div></div>
+          <div class="page"><div class="placeholder"><div class="num">10</div><div class="label">Portfolio Page</div></div></div>
+          <div class="page"><div class="placeholder"><div class="num">11</div><div class="label">Portfolio Page</div></div></div>
+          <div class="page"><div class="placeholder"><div class="num">12</div><div class="label">Portfolio Page</div></div></div>
+        </div>
+      </div>
+      <div class="controls">
+        <input type="range" class="slider" id="slider" min="0" max="11" step="1" value="0" aria-label="Scrub through portfolio pages">
+        <div class="counter" id="counter">1 / 12</div>
+      </div>
+    </div>
+
     <a class="contact" href="mailto:effadesignbuild@gmail.com">effadesignbuild@gmail.com</a>
     <footer>&copy; 2026 Effa Design Build</footer>
   </div>
+
+<script>
+(function () {
+  var track = document.getElementById('pagesTrack');
+  var pages = track.children;
+  var total = pages.length;
+  var index = 0;
+  var zoneLeft = document.getElementById('zoneLeft');
+  var zoneRight = document.getElementById('zoneRight');
+  var counter = document.getElementById('counter');
+  var viewer = document.getElementById('viewer');
+  var slider = document.getElementById('slider');
+
+  function updateSliderFill() {
+    var pct = total > 1 ? (index / (total - 1)) * 100 : 0;
+    slider.style.background =
+      'linear-gradient(to right, var(--accent) 0%, var(--accent) ' + pct + '%, #4a4e59 ' + pct + '%, #4a4e59 100%)';
+  }
+
+  function render(skipSlider) {
+    track.style.transform = 'translateX(-' + (index * 100) + '%)';
+    counter.textContent = (index + 1) + ' / ' + total;
+    zoneLeft.classList.toggle('disabled', index === 0);
+    zoneRight.classList.toggle('disabled', index === total - 1);
+    if (!skipSlider) slider.value = index;
+    updateSliderFill();
+  }
+
+  function go(delta) {
+    index = Math.max(0, Math.min(total - 1, index + delta));
+    render();
+  }
+
+  zoneLeft.addEventListener('click', function () { go(-1); });
+  zoneRight.addEventListener('click', function () { go(1); });
+
+  viewer.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'ArrowRight') go(1);
+  });
+  viewer.tabIndex = 0;
+
+  // Touch swipe support (swipes on the frame itself; click-zones handle taps)
+  var touchStartX = null;
+  viewer.addEventListener('touchstart', function (e) {
+    touchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  viewer.addEventListener('touchend', function (e) {
+    if (touchStartX === null) return;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 40) {
+      go(dx < 0 ? 1 : -1);
+    }
+    touchStartX = null;
+  }, { passive: true });
+
+  // Slider scrubbing
+  function startDrag() { track.classList.add('dragging'); }
+  function endDrag() { track.classList.remove('dragging'); }
+  slider.addEventListener('mousedown', startDrag);
+  slider.addEventListener('touchstart', startDrag, { passive: true });
+  slider.addEventListener('mouseup', endDrag);
+  slider.addEventListener('touchend', endDrag);
+  slider.addEventListener('input', function () {
+    index = parseInt(this.value, 10);
+    render(true);
+  });
+
+  render();
+})();
+</script>
 </body>
 </html>
