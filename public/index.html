@@ -232,6 +232,12 @@
     border-radius: 999px;
     box-shadow: 0 6px 24px rgba(28,28,26,0.18);
     z-index: 5;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .portfolio:fullscreen .controls:hover,
+  .portfolio:-webkit-full-screen .controls:hover {
+    opacity: 1;
   }
   .portfolio:fullscreen .controls .counter,
   .portfolio:-webkit-full-screen .controls .counter {
