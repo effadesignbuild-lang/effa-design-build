@@ -208,46 +208,11 @@
     margin-left: 4px;
   }
 
-  body.sim-fs-lock {
-    overflow: hidden;
-  }
-  .portfolio.sim-fullscreen {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100vw;
-    height: 100vh;
-    background: #000;
-    padding: 0;
-    z-index: 9999;
-  }
-  .portfolio.sim-fullscreen .viewer {
-    width: min(100vw, calc(100vh * 19 / 11));
-    height: min(100vh, calc(100vw * 11 / 19));
-    max-width: none;
-  }
-  .portfolio.sim-fullscreen .controls {
-    position: absolute;
-    left: 50%;
-    bottom: 22px;
-    transform: translateX(-50%);
-    flex-direction: row;
-    align-items: center;
-    width: calc(100% - 48px);
-    max-width: 640px;
-    background: rgba(255,255,255,0.88);
-    padding: 10px 18px;
-    border-radius: 999px;
-    box-shadow: 0 6px 24px rgba(28,28,26,0.18);
-    z-index: 5;
-    opacity: 1;
-  }
-  .portfolio.sim-fullscreen .controls .counter {
-    flex: 0 0 auto;
-    margin-left: 4px;
-  }
+  /* The fullscreen button only appears where the real Fullscreen API is supported (desktop,
+     Android Chrome, etc.) — see the JS below. iOS Safari has no Fullscreen API for ordinary
+     elements and the fixed-position fallback that used to stand in for it there had no
+     reliable way to exit, so on devices without native support the button is hidden entirely
+     instead; swipe, tap-to-flip and the slider are unaffected and still work everywhere. */
 
   input[type="range"].slider {
     -webkit-appearance: none;
@@ -462,54 +427,40 @@
   });
 
   // Fullscreen toggle (frame + slider + button stay together).
-  // Real Fullscreen API where supported (desktop, Android Chrome, etc.) — unchanged from
-  // before. iOS Safari has no Fullscreen API for non-video elements, so there we fall back
-  // to a simulated fullscreen (fixed-position overlay) instead.
+  // Only enabled where the real Fullscreen API is supported (desktop, Android Chrome, etc.).
+  // iOS Safari has no Fullscreen API for non-video elements; a fixed-position "simulated
+  // fullscreen" fallback was tried for it but had no reliable way to exit on a phone, so on
+  // unsupported devices the button is hidden entirely instead. Swipe, tap-to-flip and the
+  // slider all work the same regardless.
   var nativeFullscreenSupported = !!(portfolio.requestFullscreen || portfolio.webkitRequestFullscreen);
 
-  function enterFullscreen() {
-    var req = portfolio.requestFullscreen || portfolio.webkitRequestFullscreen;
-    if (req) req.call(portfolio);
-  }
-  function exitFullscreen() {
-    var exit = document.exitFullscreen || document.webkitExitFullscreen;
-    if (exit) exit.call(document);
-  }
-
-  function setFsButtonState(active) {
-    fsBtn.classList.toggle('is-fullscreen', active);
-    fsBtn.setAttribute('aria-label', active ? 'Exit fullscreen' : 'View fullscreen');
-    fsBtn.setAttribute('title', active ? 'Exit fullscreen' : 'Fullscreen');
-  }
-
-  var simFullscreenActive = false;
-  function enterSimFullscreen() {
-    simFullscreenActive = true;
-    portfolio.classList.add('sim-fullscreen');
-    document.body.classList.add('sim-fs-lock');
-    setFsButtonState(true);
-  }
-  function exitSimFullscreen() {
-    simFullscreenActive = false;
-    portfolio.classList.remove('sim-fullscreen');
-    document.body.classList.remove('sim-fs-lock');
-    setFsButtonState(false);
-  }
-
-  fsBtn.addEventListener('click', function () {
-    if (!nativeFullscreenSupported) {
-      if (simFullscreenActive) { exitSimFullscreen(); } else { enterSimFullscreen(); }
-      return;
+  if (!nativeFullscreenSupported) {
+    fsBtn.style.display = 'none';
+  } else {
+    function enterFullscreen() {
+      var req = portfolio.requestFullscreen || portfolio.webkitRequestFullscreen;
+      if (req) req.call(portfolio);
     }
-    var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
-    if (!fsEl) { enterFullscreen(); } else { exitFullscreen(); }
-  });
-  function onFullscreenChange() {
-    var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
-    setFsButtonState(!!fsEl);
+    function exitFullscreen() {
+      var exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) exit.call(document);
+    }
+    function setFsButtonState(active) {
+      fsBtn.classList.toggle('is-fullscreen', active);
+      fsBtn.setAttribute('aria-label', active ? 'Exit fullscreen' : 'View fullscreen');
+      fsBtn.setAttribute('title', active ? 'Exit fullscreen' : 'Fullscreen');
+    }
+    fsBtn.addEventListener('click', function () {
+      var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!fsEl) { enterFullscreen(); } else { exitFullscreen(); }
+    });
+    function onFullscreenChange() {
+      var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      setFsButtonState(!!fsEl);
+    }
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', onFullscreenChange);
   }
-  document.addEventListener('fullscreenchange', onFullscreenChange);
-  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 
   render();
 })();
