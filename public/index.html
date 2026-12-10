@@ -16,18 +16,13 @@
     --muted: #6b675f;
     --panel: #ffffff;
     --rule: #d9d4c8;
-    --grid: 32px; /* dot spacing: also the "1 unit" used to size the frame and text rhythm below */
+    --grid: 32px;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; height: 100%; }
   body {
     font-family: 'Poppins', Arial, sans-serif;
     background-color: var(--bg);
-    /* Dot grid now covers the full page edge-to-edge (no margin). Its horizontal phase is
-       computed so a grid line still lands exactly on the card's left edge (card is centered,
-       so its left inset is always (100% - 608px)/2); vertical phase is 0, and the card's own
-       top offset below is kept to a multiple of --grid so the card's internal rhythm (and the
-       frame, aligned earlier) stays in phase with the full-page grid too. */
     background-image: radial-gradient(var(--dot) 1.4px, transparent 1.4px);
     background-size: var(--grid) var(--grid);
     background-position: calc((100% - 1216px) / 2) 0;
@@ -40,41 +35,36 @@
     padding: 0;
   }
   .card {
-    max-width: 1216px; /* frame doubled: 38 grid units (was 608px / 19 units) */
+    max-width: 1216px;
     width: 100%;
-    margin-top: 64px; /* 2 grid units, unchanged */
+    margin-top: 64px;
   }
   h1 {
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 3rem;
     font-weight: 700;
     letter-spacing: 0.03em;
-    line-height: 64px; /* 2 grid units */
+    line-height: 64px;
     margin: 0;
     color: var(--text);
   }
   .subtitle {
     font-size: 0.95rem;
     letter-spacing: 0.05em;
-    line-height: 32px; /* 1 grid unit */
+    line-height: 32px;
     color: var(--muted);
-    margin: 16px 0 0; /* shifted down 16px, independent of the grid/h1/frame */
+    margin: 16px 0 0;
   }
   .tagline {
     font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
     font-weight: 500;
     font-size: 1.05rem;
-    line-height: 32px; /* 1 grid unit */
+    line-height: 32px;
     color: var(--text);
-    margin: 0 0 16px; /* reduced from 32px by the same 16px so the frame doesn't move */
+    margin: 0 0 16px;
   }
 
-  /* Portfolio viewer */
-  /* --page-ratio = page width / page height, exactly 19/11. Frame doubled to 38 x 22 grid
-     units (1216px x 704px at the card's full width) — still an exact multiple of --grid,
-     text size and the dot spacing itself are untouched. Will be fine-tuned from the real
-     PDF's exact dimensions once it's exported. */
   :root { --page-ratio: calc(19 / 11); }
   .portfolio {
     margin: 0;
@@ -114,29 +104,7 @@
     user-select: none;
     -webkit-user-drag: none;
   }
-  .page .placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    color: var(--muted);
-  }
-  .page .placeholder .num {
-    font-size: 2.6rem;
-    font-weight: 300;
-    color: var(--accent);
-    letter-spacing: 0.05em;
-  }
-  .page .placeholder .label {
-    margin-top: 6px;
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
 
-  /* Click-to-flip zones: left/right halves of the frame, no visible buttons at rest */
   .click-zone {
     position: absolute;
     top: 0;
@@ -195,11 +163,6 @@
   .fs-btn.is-fullscreen .icon-expand { display: none; }
   .fs-btn.is-fullscreen .icon-compress { display: inline-flex; }
 
-  /* Fullscreen mode: the frame is maximized edge-to-edge on whichever axis the screen's
-     shape limits (no distortion of the 19:11 ratio — true full-bleed on both axes is only
-     possible if the screen happens to share that exact ratio). The slider/button float as
-     an overlay near the bottom of the frame instead of taking up separate vertical space,
-     so the frame itself can use the full height. */
   .portfolio:fullscreen,
   .portfolio:-webkit-full-screen {
     position: relative;
@@ -314,24 +277,22 @@
         <div class="click-zone left" id="zoneLeft" aria-label="Previous page"><span class="chevron">&#10094;</span></div>
         <div class="click-zone right" id="zoneRight" aria-label="Next page"><span class="chevron">&#10095;</span></div>
         <div class="pages" id="pagesTrack">
-          <!-- 12 placeholder pages; replace each .placeholder with <img src="portfolio/page-01.jpg" alt="Portfolio page 1"> once final pages are exported -->
-          <div class="page"><div class="placeholder"><div class="num">01</div><div class="label">Portfolio Page</div></div></div>
-          <div class="page"><div class="placeholder"><div class="num">02</div><div class="label">Portfolio Page</div></div></div>
-          <div class="page"><div class="placeholder"><div class="num">03</div><div class="label">Portfolio Page</div></div></div>
-          <div class="page"><div class="placeholder"><div class="num">04</div><div class="label">Portfolio Page</div></div></div>
-          <div class="page"><div class="placeholder"><div class="num">05</div><div class="label">Portfolio Page</div></div></div>
-          <div class="page"><div class="placeholder"><div class="num">06</div><div class="label">Portfolio Page</div></div></div>
-          <div class="page"><div class="placeholder"><div class="num">07</div><div class="label">Portfolio Page</div></div></div>
-          <div class="page"><div class="placeholder"><div class="num">08</div><div class="label">Portfolio Page</div></div></div>
-          <div class="page"><div class="placeholder"><div class="num">09</div><div class="label">Portfolio Page</div></div></div>
-          <div class="page"><div class="placeholder"><div class="num">10</div><div class="label">Portfolio Page</div></div></div>
-          <div class="page"><div class="placeholder"><div class="num">11</div><div class="label">Portfolio Page</div></div></div>
-          <div class="page"><div class="placeholder"><div class="num">12</div><div class="label">Portfolio Page</div></div></div>
+          <div class="page"><img src="portfolio/page-01.jpg" alt="Portfolio page 1" loading="eager"></div>
+          <div class="page"><img src="portfolio/page-02.jpg" alt="Portfolio page 2" loading="lazy"></div>
+          <div class="page"><img src="portfolio/page-03.jpg" alt="Portfolio page 3" loading="lazy"></div>
+          <div class="page"><img src="portfolio/page-04.jpg" alt="Portfolio page 4" loading="lazy"></div>
+          <div class="page"><img src="portfolio/page-05.jpg" alt="Portfolio page 5" loading="lazy"></div>
+          <div class="page"><img src="portfolio/page-06.jpg" alt="Portfolio page 6" loading="lazy"></div>
+          <div class="page"><img src="portfolio/page-07.jpg" alt="Portfolio page 7" loading="lazy"></div>
+          <div class="page"><img src="portfolio/page-08.jpg" alt="Portfolio page 8" loading="lazy"></div>
+          <div class="page"><img src="portfolio/page-09.jpg" alt="Portfolio page 9" loading="lazy"></div>
+          <div class="page"><img src="portfolio/page-10.jpg" alt="Portfolio page 10" loading="lazy"></div>
+          <div class="page"><img src="portfolio/page-11.jpg" alt="Portfolio page 11" loading="lazy"></div>
         </div>
       </div>
       <div class="controls">
         <div class="slider-row">
-          <input type="range" class="slider" id="slider" min="0" max="11" step="1" value="0" aria-label="Scrub through portfolio pages">
+          <input type="range" class="slider" id="slider" min="0" max="10" step="1" value="0" aria-label="Scrub through portfolio pages">
           <button class="fs-btn" id="fsBtn" type="button" aria-label="View fullscreen" title="Fullscreen">
             <svg class="icon-expand" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="8 3 3 3 3 8"></polyline>
@@ -347,7 +308,7 @@
             </svg>
           </button>
         </div>
-        <div class="counter" id="counter">1 / 12</div>
+        <div class="counter" id="counter">1 / 11</div>
       </div>
     </div>
 
@@ -398,7 +359,6 @@
   });
   viewer.tabIndex = 0;
 
-  // Touch swipe support (swipes on the frame itself; click-zones handle taps)
   var touchStartX = null;
   viewer.addEventListener('touchstart', function (e) {
     touchStartX = e.changedTouches[0].clientX;
@@ -412,7 +372,6 @@
     touchStartX = null;
   }, { passive: true });
 
-  // Slider scrubbing
   function startDrag() { track.classList.add('dragging'); }
   function endDrag() { track.classList.remove('dragging'); }
   slider.addEventListener('mousedown', startDrag);
@@ -424,7 +383,6 @@
     render(true);
   });
 
-  // Fullscreen toggle (frame + slider + button stay together)
   function enterFullscreen() {
     var req = portfolio.requestFullscreen || portfolio.webkitRequestFullscreen;
     if (req) req.call(portfolio);
