@@ -105,6 +105,18 @@
     -webkit-user-drag: none;
   }
 
+  .page img { transform-origin: center center; transition: transform 0.18s ease; }
+  .viewer.zoomed { cursor: grab; touch-action: none; }
+  .viewer.zoomed.panning { cursor: grabbing; }
+  .viewer.panning .page img { transition: none; }
+  .viewer.zoomed .click-zone { pointer-events: none; }
+  .viewer.zoomed .click-zone .chevron { display: none; }
+  .zoom-group { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  input[type="range"].slider.zoom-slider { flex: 0 0 110px; width: 110px; }
+  .zoom-btn { font-size: 1rem; line-height: 1; font-family: inherit; }
+  /* Phones and tablets keep native pinch-to-zoom, so the zoom controls are hidden there. */
+  @media (hover: none) { .zoom-group { display: none; } }
+
   .click-zone {
     position: absolute;
     top: 0;
@@ -157,7 +169,6 @@
     padding: 0;
     transition: background 0.2s ease, color 0.2s ease;
   }
-  a.fs-btn { text-decoration: none; }
   .fs-btn:hover { background: var(--accent); color: var(--panel); border-color: var(--accent); }
   .fs-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .fs-btn .icon-compress { display: none; }
@@ -190,7 +201,7 @@
     flex-direction: row;
     align-items: center;
     width: calc(100% - 48px);
-    max-width: 640px;
+    max-width: 760px;
     background: rgba(255,255,255,0.88);
     padding: 10px 18px;
     border-radius: 999px;
@@ -200,7 +211,9 @@
     transition: opacity 0.2s ease;
   }
   .portfolio:fullscreen .controls:hover,
-  .portfolio:-webkit-full-screen .controls:hover {
+  .portfolio:-webkit-full-screen .controls:hover,
+  .portfolio.show-ui:fullscreen .controls,
+  .portfolio.show-ui:-webkit-full-screen .controls {
     opacity: 1;
   }
   .portfolio:fullscreen .controls .counter,
@@ -298,30 +311,27 @@
         <div class="click-zone left" id="zoneLeft" aria-label="Previous page"><span class="chevron">&#10094;</span></div>
         <div class="click-zone right" id="zoneRight" aria-label="Next page"><span class="chevron">&#10095;</span></div>
         <div class="pages" id="pagesTrack">
-          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_01.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_01.jpg" alt="Portfolio page 1" loading="eager"></div>
-          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_02.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_02.jpg" alt="Portfolio page 2" loading="lazy"></div>
-          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_03.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_03.jpg" alt="Portfolio page 3" loading="lazy"></div>
-          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_04.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_04.jpg" alt="Portfolio page 4" loading="lazy"></div>
-          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_05.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_05.jpg" alt="Portfolio page 5" loading="lazy"></div>
-          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_06.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_06.jpg" alt="Portfolio page 6" loading="lazy"></div>
-          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_07.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_07.jpg" alt="Portfolio page 7" loading="lazy"></div>
-          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_08.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_08.jpg" alt="Portfolio page 8" loading="lazy"></div>
-          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_09.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_09.jpg" alt="Portfolio page 9" loading="lazy"></div>
-          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_10.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_10.jpg" alt="Portfolio page 10" loading="lazy"></div>
-          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_11.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_11.jpg" alt="Portfolio page 11" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_01.jpg"" data-x="01.jpg" alt="Portfolio page 1" loading="eager"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_02.jpg"" data-x="02.jpg" alt="Portfolio page 2" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_03.jpg"" data-x="03.jpg" alt="Portfolio page 3" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_04.jpg"" data-x="04.jpg" alt="Portfolio page 4" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_05.jpg"" data-x="05.jpg" alt="Portfolio page 5" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_06.jpg"" data-x="06.jpg" alt="Portfolio page 6" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_07.jpg"" data-x="07.jpg" alt="Portfolio page 7" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_08.jpg"" data-x="08.jpg" alt="Portfolio page 8" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_09.jpg"" data-x="09.jpg" alt="Portfolio page 9" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_10.jpg"" data-x="10.jpg" alt="Portfolio page 10" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_11.jpg"" data-x="11.jpg" alt="Portfolio page 11" loading="lazy"></div>
         </div>
       </div>
       <div class="controls">
         <div class="slider-row">
           <input type="range" class="slider" id="slider" min="0" max="10" step="1" value="0" aria-label="Scrub through portfolio pages">
-          <a class="fs-btn" id="zoomBtn" href="portfolio/Zach_Effa_Portfolio_2026_01.jpg" target="_blank" rel="noopener" aria-label="Open this page at full resolution" title="Open full resolution to zoom in">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="7"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              <line x1="11" y1="8" x2="11" y2="14"></line>
-              <line x1="8" y1="11" x2="14" y2="11"></line>
-            </svg>
-          </a>
+          <div class="zoom-group" id="zoomGroup">
+            <button class="fs-btn zoom-btn" id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out">&minus;</button>
+            <input type="range" class="slider zoom-slider" id="zoomSlider" min="1" max="4" step="0.05" value="1" aria-label="Zoom level">
+            <button class="fs-btn zoom-btn" id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+          </div>
           <button class="fs-btn" id="fsBtn" type="button" aria-label="View fullscreen" title="Fullscreen">
             <svg class="icon-expand" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="8 3 3 3 3 8"></polyline>
@@ -360,7 +370,6 @@
   var slider = document.getElementById('slider');
   var fsBtn = document.getElementById('fsBtn');
   var portfolio = document.querySelector('.portfolio');
-  var zoomBtn = document.getElementById('zoomBtn');
 
   function updateSliderFill() {
     var pct = total > 1 ? (index / (total - 1)) * 100 : 0;
@@ -368,13 +377,103 @@
       'linear-gradient(to right, var(--accent) 0%, var(--accent) ' + pct + '%, #4a4e59 ' + pct + '%, #4a4e59 100%)';
   }
 
+  // ---- Zoom and pan (desktop) ----
+  var MAX_ZOOM = 4;
+  var scale = 1, tx = 0, ty = 0, shownIndex = 0;
+  var zoomSlider = document.getElementById('zoomSlider');
+  var zoomInBtn = document.getElementById('zoomIn');
+  var zoomOutBtn = document.getElementById('zoomOut');
+
+  function currentImg() { return pages[index].querySelector('img'); }
+  function clampPan() {
+    var mx = (scale - 1) * viewer.clientWidth / 2;
+    var my = (scale - 1) * viewer.clientHeight / 2;
+    tx = Math.max(-mx, Math.min(mx, tx));
+    ty = Math.max(-my, Math.min(my, ty));
+  }
+  function updateZoomFill() {
+    var pct = ((scale - 1) / (MAX_ZOOM - 1)) * 100;
+    zoomSlider.style.background =
+      'linear-gradient(to right, var(--accent) 0%, var(--accent) ' + pct + '%, #4a4e59 ' + pct + '%, #4a4e59 100%)';
+  }
+  function applyZoom() {
+    clampPan();
+    currentImg().style.transform = scale > 1
+      ? 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')' : '';
+    viewer.classList.toggle('zoomed', scale > 1);
+    zoomSlider.value = scale;
+    updateZoomFill();
+  }
+  // Zoom to a new level, keeping the point (cx, cy) — measured from the viewer centre — in place.
+  function setScale(ns, cx, cy) {
+    ns = Math.max(1, Math.min(MAX_ZOOM, ns));
+    cx = cx || 0; cy = cy || 0;
+    var k = ns / scale;
+    tx = cx - (cx - tx) * k;
+    ty = cy - (cy - ty) * k;
+    scale = ns;
+    if (scale === 1) { tx = 0; ty = 0; }
+    applyZoom();
+  }
+  function resetZoom() {
+    for (var i = 0; i < total; i++) pages[i].querySelector('img').style.transform = '';
+    scale = 1; tx = 0; ty = 0;
+    viewer.classList.remove('zoomed');
+    zoomSlider.value = 1;
+    updateZoomFill();
+  }
+  // Load the pages on either side of the current one so flipping feels instant.
+  function preloadNeighbors() {
+    [index, index - 1, index + 1, index + 2].forEach(function (i) {
+      if (i >= 0 && i < total) pages[i].querySelector('img').loading = 'eager';
+    });
+  }
+
+  zoomSlider.addEventListener('input', function () { setScale(parseFloat(this.value)); });
+  zoomInBtn.addEventListener('click', function () { setScale(scale + 0.5); });
+  zoomOutBtn.addEventListener('click', function () { setScale(scale - 0.5); });
+
+  // Click and drag to move around when zoomed in.
+  var dragging = false, startX = 0, startY = 0, startTx = 0, startTy = 0;
+  viewer.addEventListener('pointerdown', function (e) {
+    if (scale <= 1 || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    dragging = true;
+    startX = e.clientX; startY = e.clientY; startTx = tx; startTy = ty;
+    viewer.setPointerCapture(e.pointerId);
+    viewer.classList.add('panning');
+    e.preventDefault();
+  });
+  viewer.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    tx = startTx + (e.clientX - startX);
+    ty = startTy + (e.clientY - startY);
+    applyZoom();
+  });
+  function endPan() { dragging = false; viewer.classList.remove('panning'); }
+  viewer.addEventListener('pointerup', endPan);
+  viewer.addEventListener('pointercancel', endPan);
+
+  // Mouse wheel / trackpad pinch zooms toward the cursor once zoomed in, in fullscreen,
+  // or with a trackpad pinch (ctrlKey). Otherwise the wheel scrolls the page as usual.
+  viewer.addEventListener('wheel', function (e) {
+    var fs = document.fullscreenElement || document.webkitFullscreenElement;
+    if (!fs && scale <= 1 && !e.ctrlKey) return;
+    e.preventDefault();
+    var r = viewer.getBoundingClientRect();
+    var factor = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015));
+    setScale(scale * factor, e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+  }, { passive: false });
+
+  window.addEventListener('resize', function () { if (scale > 1) applyZoom(); });
+
   function render(skipSlider) {
+    if (index !== shownIndex) { resetZoom(); shownIndex = index; }
+    preloadNeighbors();
     track.style.transform = 'translateX(-' + (index * 100) + '%)';
     counter.textContent = (index + 1) + ' / ' + total;
     zoneLeft.classList.toggle('disabled', index === 0);
     zoneRight.classList.toggle('disabled', index === total - 1);
     if (!skipSlider) slider.value = index;
-    zoomBtn.href = pages[index].querySelector('img').getAttribute('data-full');
     updateSliderFill();
   }
 
@@ -389,6 +488,9 @@
   viewer.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft') go(-1);
     if (e.key === 'ArrowRight') go(1);
+    if (e.key === '+' || e.key === '=') setScale(scale + 0.5);
+    if (e.key === '-') setScale(scale - 0.5);
+    if (e.key === '0') setScale(1);
   });
   viewer.tabIndex = 0;
 
@@ -418,6 +520,7 @@
       touchStartX = null;
       return;
     }
+    if (scale > 1) { touchStartX = null; return; }
     var dx = e.changedTouches[0].clientX - touchStartX;
     if (Math.abs(dx) > 40) {
       go(dx < 0 ? 1 : -1);
@@ -469,6 +572,13 @@
       var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
       setFsButtonState(!!fsEl);
     }
+    var uiTimer = null;
+    portfolio.addEventListener('mousemove', function () {
+      portfolio.classList.add('show-ui');
+      clearTimeout(uiTimer);
+      uiTimer = setTimeout(function () { portfolio.classList.remove('show-ui'); }, 2500);
+    });
+    document.addEventListener('fullscreenchange', function () { setTimeout(function () { if (scale > 1) applyZoom(); }, 50); });
     document.addEventListener('fullscreenchange', onFullscreenChange);
     document.addEventListener('webkitfullscreenchange', onFullscreenChange);
   }
