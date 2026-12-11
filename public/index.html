@@ -157,6 +157,7 @@
     padding: 0;
     transition: background 0.2s ease, color 0.2s ease;
   }
+  a.fs-btn { text-decoration: none; }
   .fs-btn:hover { background: var(--accent); color: var(--panel); border-color: var(--accent); }
   .fs-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .fs-btn .icon-compress { display: none; }
@@ -297,22 +298,30 @@
         <div class="click-zone left" id="zoneLeft" aria-label="Previous page"><span class="chevron">&#10094;</span></div>
         <div class="click-zone right" id="zoneRight" aria-label="Next page"><span class="chevron">&#10095;</span></div>
         <div class="pages" id="pagesTrack">
-          <div class="page"><img src="portfolio/page-01.jpg" alt="Portfolio page 1" loading="eager"></div>
-          <div class="page"><img src="portfolio/page-02.jpg" alt="Portfolio page 2" loading="lazy"></div>
-          <div class="page"><img src="portfolio/page-03.jpg" alt="Portfolio page 3" loading="lazy"></div>
-          <div class="page"><img src="portfolio/page-04.jpg" alt="Portfolio page 4" loading="lazy"></div>
-          <div class="page"><img src="portfolio/page-05.jpg" alt="Portfolio page 5" loading="lazy"></div>
-          <div class="page"><img src="portfolio/page-06.jpg" alt="Portfolio page 6" loading="lazy"></div>
-          <div class="page"><img src="portfolio/page-07.jpg" alt="Portfolio page 7" loading="lazy"></div>
-          <div class="page"><img src="portfolio/page-08.jpg" alt="Portfolio page 8" loading="lazy"></div>
-          <div class="page"><img src="portfolio/page-09.jpg" alt="Portfolio page 9" loading="lazy"></div>
-          <div class="page"><img src="portfolio/page-10.jpg" alt="Portfolio page 10" loading="lazy"></div>
-          <div class="page"><img src="portfolio/page-11.jpg" alt="Portfolio page 11" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_01.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_01.jpg" alt="Portfolio page 1" loading="eager"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_02.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_02.jpg" alt="Portfolio page 2" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_03.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_03.jpg" alt="Portfolio page 3" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_04.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_04.jpg" alt="Portfolio page 4" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_05.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_05.jpg" alt="Portfolio page 5" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_06.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_06.jpg" alt="Portfolio page 6" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_07.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_07.jpg" alt="Portfolio page 7" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_08.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_08.jpg" alt="Portfolio page 8" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_09.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_09.jpg" alt="Portfolio page 9" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_10.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_10.jpg" alt="Portfolio page 10" loading="lazy"></div>
+          <div class="page"><img src="portfolio/Zach_Effa_Portfolio_2026_11.jpg" data-full="portfolio/Zach_Effa_Portfolio_2026_11.jpg" alt="Portfolio page 11" loading="lazy"></div>
         </div>
       </div>
       <div class="controls">
         <div class="slider-row">
           <input type="range" class="slider" id="slider" min="0" max="10" step="1" value="0" aria-label="Scrub through portfolio pages">
+          <a class="fs-btn" id="zoomBtn" href="portfolio/Zach_Effa_Portfolio_2026_01.jpg" target="_blank" rel="noopener" aria-label="Open this page at full resolution" title="Open full resolution to zoom in">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="11" y1="8" x2="11" y2="14"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </a>
           <button class="fs-btn" id="fsBtn" type="button" aria-label="View fullscreen" title="Fullscreen">
             <svg class="icon-expand" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="8 3 3 3 3 8"></polyline>
@@ -351,6 +360,7 @@
   var slider = document.getElementById('slider');
   var fsBtn = document.getElementById('fsBtn');
   var portfolio = document.querySelector('.portfolio');
+  var zoomBtn = document.getElementById('zoomBtn');
 
   function updateSliderFill() {
     var pct = total > 1 ? (index / (total - 1)) * 100 : 0;
@@ -364,6 +374,7 @@
     zoneLeft.classList.toggle('disabled', index === 0);
     zoneRight.classList.toggle('disabled', index === total - 1);
     if (!skipSlider) slider.value = index;
+    zoomBtn.href = pages[index].querySelector('img').getAttribute('data-full');
     updateSliderFill();
   }
 
